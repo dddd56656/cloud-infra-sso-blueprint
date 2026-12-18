@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-infra-sso-blueprint"
+version = "0.1.0"
+description = "Pure-stdlib SSO JWT/PBKDF2/RBAC + SQLite Transactional Outbox sync core with K8s/Helm/Jenkins/Harbor/PXC/Spring Cloud/GIS/multi-platform blueprints"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "苏炜炜 (Su Weiwei)", email = "sww1248002362@163.com" }]
+# Core runtime (`platform_core/`) uses strictly Python standard library (zero pip deps).
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "PyYAML>=6.0",
+  "pytest>=8.0",
+]
+
+[project.scripts]
+sso-blueprint = "platform_core.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["platform_core*"]

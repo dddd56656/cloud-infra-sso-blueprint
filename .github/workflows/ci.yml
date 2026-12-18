@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install YAML validator dependency for tests
+        run: python -m pip install --upgrade pip pyyaml
+
+      - name: Bytecode compile check
+        run: python -m compileall -q platform_core tests
+
+      - name: Run unit, HTTP gateway smoke, and YAML validation tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run end-to-end offline demo
+        run: python -m platform_core.cli demo
+
+  helm-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+
+      - name: Lint and template Helm chart
+        run: |
+          helm lint infra/helm/app-chart
+          helm template sso-gateway infra/helm/app-chart --namespace platform-sso >/dev/null

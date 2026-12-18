@@ -1,0 +1,16 @@
+apiVersion: v2
+name: app-chart
+description: Helm chart blueprint for cloud-infra-sso-blueprint gateway and microservices
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - sso
+  - jwt
+  - rbac
+  - outbox
+  - harbor
+  - kubernetes
+maintainers:
+  - name: Su Weiwei
+    email: sww1248002362@163.com
